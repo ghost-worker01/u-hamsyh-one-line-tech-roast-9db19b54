@@ -6,6 +6,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const LINE = "My AI wrote my code, fixed my bugs, and now it just watches me, waiting for me to be useful.";
 
+// Gate: the entry must be 1-160 chars; fail fast instead of writing a bad entry.
+if (LINE.length < 1 || LINE.length > 160) {
+  console.error(`entry line is ${LINE.length} chars, outside the 1-160 gate`);
+  process.exit(1);
+}
+
+// A one-line entry must not contain a newline.
+if (LINE.includes(String.fromCharCode(10)) || LINE.includes(String.fromCharCode(13))) {
+  console.error("entry line must be a single line");
+  process.exit(1);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, LINE + "\n", "utf8");
